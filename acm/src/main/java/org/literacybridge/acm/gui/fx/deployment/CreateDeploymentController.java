@@ -8,11 +8,14 @@ import javafx.scene.control.ComboBox;
 import javafx.scene.control.ListCell;
 import javafx.scene.layout.HBox;
 import javafx.scene.layout.VBox;
+import org.literacybridge.acm.config.ACMConfiguration;
 import org.literacybridge.acm.gui.fx.dashboard.ModificationController;
 import org.literacybridge.acm.gui.fx.dashboard.ModificationRow;
+import org.literacybridge.core.spec.ProgramSpec;
 
 import java.util.Arrays;
 import java.util.List;
+import java.util.stream.Collectors;
 
 public class CreateDeploymentController {
     private static final PseudoClass ACTIVE = PseudoClass.getPseudoClass("active");
@@ -48,13 +51,35 @@ public class CreateDeploymentController {
     private List<VBox> contents;
     private int currentStep;
 
+    ProgramSpec getProgramSpec() {
+        if (ACMConfiguration.getInstance().isClearProgspec()) {
+            ACMConfiguration.getInstance().getCurrentDB().clearProgramSpecCache();
+        }
+        return ACMConfiguration.getInstance().getCurrentDB().getProgramSpec();
+    }
+
     @FXML
     private void initialize() {
         steps = Arrays.asList(step1, step2, step3);
         contents = Arrays.asList(step1Content, step2Content, step3Content);
 
+        List<String> deployments = getProgramSpec().getDeployments()
+                .stream()
+                .map(d -> "Deployment "+ Integer.toString(d.deploymentnumber))
+                .sorted()
+                .collect(Collectors.toList());
+//        deployments
+//                .forEach(deploymentChooser::addItem);
+
+        // If only one deployment, or previously selected, auto-select.
+//        if (deployments.size() == 1) {
+//            deploymentChooser.setSelectedIndex(1); // only item after "choose..."
+//        } else if (context.deploymentNo >= 0) {
+//            deploymentChooser.setSelectedItem(Integer.toString(context.deploymentNo));
+//        }
+
         // Dummy data until the page is wired to the program spec.
-        deploymentComboBox.getItems().setAll("Deployment 1", "Deployment 2", "Deployment 3");
+        deploymentComboBox.getItems().setAll(deployments);
         platformComboBox.getItems().setAll("Companion App", "Talking Book");
 
         for (ComboBox<String> comboBox : Arrays.asList(deploymentComboBox, platformComboBox)) {

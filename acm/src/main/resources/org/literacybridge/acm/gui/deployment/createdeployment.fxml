@@ -61,7 +61,8 @@
                     <VBox fx:id="step1Content" styleClass="step-content">
                         <HBox spacing="24.0" styleClass="step-card">
                             <VBox spacing="16.0">
-                                <Label text="Create deployment" styleClass="step-card-title"/>
+                                <!-- Deployment number selection -->
+                                <Label text="Select Deployment" styleClass="step-card-title"/>
                                 <ComboBox fx:id="deploymentComboBox" accessibleText="Create deployment"
                                           prefWidth="212.0" promptText="Select" styleClass="program-select"/>
                             </VBox>
