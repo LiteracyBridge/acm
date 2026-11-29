@@ -9,7 +9,6 @@ import javafx.scene.control.ListCell;
 import javafx.scene.layout.HBox;
 import javafx.scene.layout.VBox;
 import org.literacybridge.acm.config.ACMConfiguration;
-import org.literacybridge.acm.gui.fx.dashboard.ModificationController;
 import org.literacybridge.acm.gui.fx.dashboard.ModificationRow;
 import org.literacybridge.core.spec.ProgramSpec;
 
@@ -63,25 +62,15 @@ public class CreateDeploymentController {
         steps = Arrays.asList(step1, step2, step3);
         contents = Arrays.asList(step1Content, step2Content, step3Content);
 
+        // Populate the deployments dropdown
         List<String> deployments = getProgramSpec().getDeployments()
                 .stream()
-                .map(d -> "Deployment "+ Integer.toString(d.deploymentnumber))
+                .map(d -> "Deployment " + Integer.toString(d.deploymentnumber))
                 .sorted()
                 .collect(Collectors.toList());
-//        deployments
-//                .forEach(deploymentChooser::addItem);
-
-        // If only one deployment, or previously selected, auto-select.
-//        if (deployments.size() == 1) {
-//            deploymentChooser.setSelectedIndex(1); // only item after "choose..."
-//        } else if (context.deploymentNo >= 0) {
-//            deploymentChooser.setSelectedItem(Integer.toString(context.deploymentNo));
-//        }
-
-        // Dummy data until the page is wired to the program spec.
         deploymentComboBox.getItems().setAll(deployments);
-        platformComboBox.getItems().setAll("Companion App", "Talking Book");
 
+        platformComboBox.getItems().setAll("Companion App", "Talking Book");
         for (ComboBox<String> comboBox : Arrays.asList(deploymentComboBox, platformComboBox)) {
             showPromptWhenEmpty(comboBox);
             comboBox.valueProperty().addListener((observable, oldValue, newValue) -> updateButtons());

@@ -1,4 +1,4 @@
-package org.literacybridge.acm.gui.fx.dashboard;
+package org.literacybridge.acm.gui.fx.deployment;
 
 import javafx.beans.property.BooleanProperty;
 import javafx.beans.property.ObjectProperty;
@@ -16,6 +16,7 @@ import javafx.scene.control.TreeTableRow;
 import javafx.scene.control.TreeTableView;
 import javafx.scene.layout.VBox;
 import javafx.scene.shape.SVGPath;
+import org.literacybridge.acm.gui.fx.dashboard.ModificationRow;
 
 import java.util.Arrays;
 import java.util.List;
