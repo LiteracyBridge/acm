@@ -16,7 +16,10 @@ import javafx.scene.control.TreeTableRow;
 import javafx.scene.control.TreeTableView;
 import javafx.scene.layout.VBox;
 import javafx.scene.shape.SVGPath;
+import org.literacybridge.acm.config.ACMConfiguration;
+import org.literacybridge.acm.gui.fx.dashboard.DashboardController;
 import org.literacybridge.acm.gui.fx.dashboard.ModificationRow;
+import org.literacybridge.acm.store.MetadataStore;
 
 import java.util.Arrays;
 import java.util.List;
@@ -33,6 +36,8 @@ public class ModificationController {
     private static final double ROW_HEIGHT = 56;
     private static final double EMPTY_TABLE_HEIGHT = 200;
 
+    private CreateDeploymentController assistant;
+
     @FXML
     private TreeTableView<ModificationRow> playlistTable;
     @FXML
@@ -44,11 +49,17 @@ public class ModificationController {
     @FXML
     private CheckBox feedbackPublicCheckBox;
 
+    public void setAssistantController(CreateDeploymentController assistant) {
+        this.assistant = assistant;
+    }
+
     // The playlist or track that is playing; null when nothing is playing.
     private final ObjectProperty<ModificationRow> playingRow = new SimpleObjectProperty<>();
 
     @FXML
     private void initialize() {
+
+
         // Hidden root: playlists are its children, and tracks are the playlists' children.
         TreeItem<ModificationRow> root = new TreeItem<>();
         root.setExpanded(true);
