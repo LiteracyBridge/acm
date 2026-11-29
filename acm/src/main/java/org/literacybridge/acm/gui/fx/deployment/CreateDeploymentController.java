@@ -1,4 +1,4 @@
-package org.literacybridge.acm.gui.fx.dashboard;
+package org.literacybridge.acm.gui.fx.deployment;
 
 import javafx.beans.property.ObjectProperty;
 import javafx.css.PseudoClass;
@@ -8,6 +8,8 @@ import javafx.scene.control.ComboBox;
 import javafx.scene.control.ListCell;
 import javafx.scene.layout.HBox;
 import javafx.scene.layout.VBox;
+import org.literacybridge.acm.gui.fx.dashboard.ModificationController;
+import org.literacybridge.acm.gui.fx.dashboard.ModificationRow;
 
 import java.util.Arrays;
 import java.util.List;

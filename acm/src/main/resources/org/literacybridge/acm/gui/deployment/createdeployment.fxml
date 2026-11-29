@@ -9,7 +9,7 @@
 <?import javafx.scene.layout.VBox?>
 
 <VBox xmlns="http://javafx.com/javafx/8" xmlns:fx="http://javafx.com/fxml/1"
-      fx:controller="org.literacybridge.acm.gui.fx.dashboard.CreateDeploymentController">
+      fx:controller="org.literacybridge.acm.gui.fx.deployment.CreateDeploymentController">
 
     <VBox styleClass="deployment-header">
         <Label text="Create Deployment " styleClass="page-title"/>
@@ -91,7 +91,7 @@
                 <VBox HBox.hgrow="ALWAYS" styleClass="step-body">
                     <Label text="Modification" styleClass="step-title"/>
                     <VBox fx:id="step2Content" styleClass="step-content">
-                        <fx:include fx:id="modification" source="deploymentmodification.fxml"/>
+                        <fx:include fx:id="modification" source="../dashboard/deploymentmodification.fxml"/>
                     </VBox>
                 </VBox>
             </HBox>

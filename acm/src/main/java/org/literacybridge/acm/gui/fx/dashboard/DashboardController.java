@@ -3,38 +3,23 @@ package org.literacybridge.acm.gui.fx.dashboard;
 import javafx.fxml.FXML;
 import javafx.fxml.FXMLLoader;
 import javafx.fxml.Initializable;
-import javafx.geometry.Pos;
 import javafx.scene.Node;
 import javafx.scene.control.*;
 import javafx.scene.layout.StackPane;
-import javafx.scene.shape.SVGPath;
-import org.literacybridge.acm.audioconverter.converters.BaseAudioConverter;
-import org.literacybridge.acm.config.ACMConfiguration;
-import org.literacybridge.acm.config.PathsProvider;
-import org.literacybridge.acm.gui.Application;
-import org.literacybridge.acm.gui.playerAPI.PlayerStateDetails;
-import org.literacybridge.acm.gui.playerAPI.SimpleSoundPlayer;
-import org.literacybridge.acm.gui.resourcebundle.LabelProvider;
-import org.literacybridge.acm.repository.AudioItemRepository;
-import org.literacybridge.acm.store.AudioItem;
-import org.literacybridge.acm.store.MetadataStore;
+import org.literacybridge.acm.gui.fx.deployment.CreateDeploymentController;
 import javafx.css.PseudoClass;
 
-import javax.swing.*;
-import java.awt.event.ActionEvent;
-import java.io.File;
 import java.io.IOException;
 import java.io.UncheckedIOException;
 import java.net.URL;
 import java.util.HashMap;
 import java.util.Map;
 import java.util.ResourceBundle;
-import java.util.stream.Stream;
 
 public class DashboardController implements Initializable {
     private static final String PLACEHOLDER_FXML = "/org/literacybridge/acm/gui/dashboard/placeholderpage.fxml";
     private static final String AUDIO_LIBRARY_PAGE = "audioLibrary";
-    private static final String CREATE_DEPLOYMENT_FXML = "/org/literacybridge/acm/gui/dashboard/createdeployment.fxml";
+    private static final String CREATE_DEPLOYMENT_FXML = "/org/literacybridge/acm/gui/deployment/createdeployment.fxml";
     private static final String CREATE_DEPLOYMENT_PAGE = "createDeployments";
     private static final PseudoClass FULL_BLEED = PseudoClass.getPseudoClass("full-bleed");
 
