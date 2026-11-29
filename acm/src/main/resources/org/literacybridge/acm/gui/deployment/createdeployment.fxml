@@ -92,7 +92,7 @@
                 <VBox HBox.hgrow="ALWAYS" styleClass="step-body">
                     <Label text="Modification" styleClass="step-title"/>
                     <VBox fx:id="step2Content" styleClass="step-content">
-                        <fx:include fx:id="modification" source="../dashboard/deploymentmodification.fxml"/>
+                        <fx:include fx:id="modification" source="deploymentmodification.fxml"/>
                     </VBox>
                 </VBox>
             </HBox>
