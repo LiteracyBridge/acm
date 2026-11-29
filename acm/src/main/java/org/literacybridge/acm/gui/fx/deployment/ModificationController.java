@@ -16,13 +16,21 @@ import javafx.scene.control.TreeTableRow;
 import javafx.scene.control.TreeTableView;
 import javafx.scene.layout.VBox;
 import javafx.scene.shape.SVGPath;
+import org.literacybridge.acm.Constants;
 import org.literacybridge.acm.config.ACMConfiguration;
+import org.literacybridge.acm.gui.assistants.util.AudioUtils;
 import org.literacybridge.acm.gui.fx.dashboard.DashboardController;
 import org.literacybridge.acm.gui.fx.dashboard.ModificationRow;
 import org.literacybridge.acm.store.MetadataStore;
+import org.literacybridge.acm.store.Playlist;
+import org.literacybridge.core.spec.ContentSpec;
+import org.literacybridge.core.spec.RecipientList;
 
-import java.util.Arrays;
-import java.util.List;
+import java.util.*;
+import java.util.function.Function;
+import java.util.regex.Matcher;
+import java.util.regex.Pattern;
+import java.util.stream.Collectors;
 
 public class ModificationController {
     private static final PseudoClass ACTIVE = PseudoClass.getPseudoClass("active");
@@ -37,6 +45,7 @@ public class ModificationController {
     private static final double EMPTY_TABLE_HEIGHT = 200;
 
     private CreateDeploymentController assistant;
+    private Map<String, List<ContentSpec.PlaylistSpec>> programSpecPlaylists = new HashMap<>();
 
     @FXML
     private TreeTableView<ModificationRow> playlistTable;
@@ -58,7 +67,16 @@ public class ModificationController {
 
     @FXML
     private void initialize() {
+        final Integer deploymentNo = this.assistant.getSelectedDeployment();
+        RecipientList recipients = this.assistant.getProgramSpec().getRecipientsForDeployment(deploymentNo);
+        Set<String> languageCodes = recipients.stream().map(r -> r.languagecode).collect(Collectors.toSet());
 
+        // Get program spec playlists
+        ContentSpec contentSpec = this.assistant.getProgramSpec().getContentSpec();
+        ContentSpec.DeploymentSpec deploymentSpec = contentSpec.getDeployment(deploymentNo);
+        for (String languageCode : languageCodes) {
+            programSpecPlaylists.put(languageCode, deploymentSpec.getPlaylistSpecsForLanguage(languageCode));
+        }
 
         // Hidden root: playlists are its children, and tracks are the playlists' children.
         TreeItem<ModificationRow> root = new TreeItem<>();
@@ -141,6 +159,60 @@ public class ModificationController {
                         ModificationRow.track("Health Impact Stories", "10:05"))),
                 ModificationRow.playlist("Agricultural Impact", "18:05", Arrays.asList(
                         ModificationRow.track("Agricultural Impact Stories", "18:05"))));
+    }
+
+    private Map<String, List<Playlist>> getAcmPlaylists(int deploymentNo, Set<String> languages) {
+//        TODO; WIP: Update to create ModificationRow to be displayed in table
+        Map<String, List<Playlist>> acmPlaylists = new LinkedHashMap<>();
+        Collection<Playlist> playlists = this.assistant.store.getPlaylists();
+
+        List<ModificationRow> playlistRows = new ArrayList<>();
+        final Set<Object> introMessageCategories = new HashSet<>();
+        final String introMessageCategoryName = this.assistant.store.getCategory(Constants.CATEGORY_INTRO_MESSAGE).getCategoryName();
+
+//        introMessageCategories.clear();
+
+        for (String language : languages) {
+            List<Playlist> langPlaylists = new ArrayList<>();
+            // Look for anything matching the pattern, whether from the Program Spec or not.
+            Pattern pattern = Pattern.compile(String.format("%d-.*-%s", deploymentNo, language));
+            for (Playlist pl : playlists) {
+                Matcher plMatcher = pattern.matcher(pl.getName());
+                if (plMatcher.matches()) {
+                    langPlaylists.add(pl);
+                    // Remember which playlists were "Intro Message" categories.
+                    if (introMessageCategoryName.equals(AudioUtils.undecoratedPlaylistName(pl.getName()))) {
+                        introMessageCategories.add(pl);
+                    }
+                }
+            }
+            Map<String, ContentSpec.PlaylistSpec> specPlaylists =
+                    programSpecPlaylists.get(language)
+                            .stream()
+                            .collect(Collectors.toMap(ContentSpec.PlaylistSpec::getPlaylistTitle,
+                                    Function.identity()));
+            langPlaylists.sort((a, b) -> {
+                // If this is the "Intro Message" category, it sorts first.
+                if (introMessageCategories.contains(a)) return -1;
+                if (introMessageCategories.contains(b)) return 1;
+                // Get the names, to look up in the programspec.
+                String nameA = AudioUtils.undecoratedPlaylistName(a.getName());
+                String nameB = AudioUtils.undecoratedPlaylistName(b.getName());
+
+                ContentSpec.PlaylistSpec psA = specPlaylists.get(nameA);
+                ContentSpec.PlaylistSpec psB = specPlaylists.get(nameB);
+                if (psA != null && psB != null) {
+                    return psA.getOrdinal() - psB.getOrdinal();
+                } else if (psA == null && psB == null) {
+                    return nameA.compareToIgnoreCase(nameB);
+                } else if (psA == null) {
+                    return 1;
+                }
+                return -1;
+            });
+            acmPlaylists.put(language, langPlaylists);
+        }
+        return acmPlaylists;
     }
 
     // "Play Playlist" or "Play Track" button; it says "Playing..." while that row plays.
