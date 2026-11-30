@@ -762,3 +762,94 @@
     -fx-border-radius: 2;
     -fx-padding: 1;
 }
+
+
+
+/* ---------- Validation ---------- */
+
+.validation-card {
+    -fx-background-color: -color-surface;
+    -fx-background-radius: 8;
+    -fx-border-color: -color-border;
+    -fx-border-radius: 8;
+    -fx-padding: 12;
+}
+
+.validation-summary {
+    -fx-font-size: 13px;
+    -fx-font-weight: bold;
+    -fx-text-fill: -color-text;
+}
+
+.btn-view {
+    -fx-pref-height: 28;
+    -fx-font-size: 13px;
+}
+/* ---------- Validation list ---------- */
+
+.validation-tree {
+    -fx-background-color: -color-surface;
+    -fx-background-radius: 8;
+    -fx-border-color: -color-border;
+    -fx-border-radius: 8;
+    -fx-padding: 1;
+    -fx-fixed-cell-size: 56;
+}
+
+.validation-tree .tree-cell {
+    -fx-indent: 40;
+    -fx-padding: 0 16 0 0;
+    -fx-background-color: -color-surface;
+    -fx-border-color: transparent transparent -color-divider transparent;
+    -fx-border-width: 0 0 1 0;
+    -fx-font-size: 14px;
+    -fx-text-fill: -color-text;
+}
+
+.validation-tree .tree-cell:empty {
+    -fx-border-color: transparent;
+}
+
+.validation-tree .tree-cell .label {
+    -fx-text-fill: -color-text;
+}
+
+/* JavaFX puts the arrow at the top of the row; 23 above and below centres it in the 56px row. */
+.validation-tree .tree-cell .tree-disclosure-node {
+    -fx-padding: 23 12 23 16;
+}
+
+.validation-tree .tree-cell .tree-disclosure-node .arrow {
+    -fx-shape: "M1.4 0 L6 4.6 L1.4 9.2 L0 7.8 L3.2 4.6 L0 1.4 Z";
+    -fx-background-color: -color-text-muted;
+    -fx-padding: 5 3.5;
+}
+
+.validation-tree .tree-cell .issue-count {
+    -fx-min-width: 70;
+    -fx-alignment: center;
+    -fx-padding: 1 8;
+    -fx-background-color: #FEE2E2;
+    -fx-background-radius: 8;
+    -fx-text-fill: #DC2626;
+    -fx-font-size: 13px;
+}
+
+/* ---------- Validation issues ---------- */
+
+.validation-tree .tree-cell:issue {
+    -fx-background-color: -color-page;
+    -fx-border-color: transparent;
+}
+
+.validation-tree .tree-cell .btn-resolve {
+    -fx-pref-width: 92;
+    -fx-padding: 4 8;
+    -fx-background-color: -color-primary-soft;
+    -fx-background-radius: 6;
+    -fx-border-color: #A7DFC0;
+    -fx-border-radius: 6;
+    -fx-font-size: 14px;
+    -fx-text-fill: -color-text;
+    -fx-cursor: hand;
+}

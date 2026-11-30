@@ -101,8 +101,10 @@ public class CreateDeploymentController {
 
     private void updateButtons() {
         boolean stepOneComplete = deploymentComboBox.getValue() != null && platformComboBox.getValue() != null;
+        boolean lastStep = currentStep == steps.size() - 1;
         previousButton.setDisable(currentStep == 0);
-        nextButton.setDisable(currentStep == steps.size() - 1 || !stepOneComplete);
+        nextButton.setText(lastStep ? "Finish >>" : "Next >>");
+        nextButton.setDisable(!stepOneComplete);
     }
 
     @FXML
@@ -112,6 +114,10 @@ public class CreateDeploymentController {
 
     @FXML
     private void handleNext() {
+        if (currentStep == steps.size() - 1) {
+            // Finish: saving the deployment is wired with the backend.
+            return;
+        }
         showStep(currentStep + 1);
     }
 

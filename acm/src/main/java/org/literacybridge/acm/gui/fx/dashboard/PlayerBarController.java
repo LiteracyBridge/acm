@@ -6,6 +6,7 @@ import javafx.scene.control.Button;
 import javafx.scene.control.Label;
 import javafx.scene.control.Slider;
 import javafx.scene.control.ToggleButton;
+import javafx.scene.input.MouseEvent;
 import javafx.scene.shape.SVGPath;
 import org.literacybridge.acm.audioconverter.converters.BaseAudioConverter;
 import org.literacybridge.acm.config.ACMConfiguration;
@@ -31,6 +32,8 @@ public class PlayerBarController {
     private DashboardController dashboard;
     private double duration = 0.1;
     private AudioItem selectedAudioItem;
+    // True while the user holds the slider, so playback updates don't pull it back.
+    private boolean positionSliderGrabbed = false;
 
     @FXML
     private Label titleLabel;
@@ -71,10 +74,31 @@ public class PlayerBarController {
 
                     }
                 });
-//        positionSlider.valueProperty().addListener(
-//                (observable, oldValue, newValue) -> elapsedLabel.setText(formatTime(newValue.intValue())));
+        // Dragging or clicking the slider moves playback to that point when the mouse is released.
+        // Filters, not handlers, so the thumb cannot consume the events first.
+        positionSlider.addEventFilter(MouseEvent.MOUSE_PRESSED, event -> positionSliderGrabbed = true);
+        positionSlider.addEventFilter(MouseEvent.MOUSE_RELEASED, event -> {
+            positionSliderGrabbed = false;
+            seekToSliderPosition();
+        });
+        // While dragging, the elapsed time follows the slider.
+        positionSlider.valueProperty().addListener((observable, oldValue, newValue) -> {
+            if (positionSliderGrabbed) {
+                elapsedLabel.setText(formatTime((int) (newValue.doubleValue() / SLIDER_UNITS_PER_SECOND)));
+            }
+        });
 
         playPauseButton.setSelected(true);
+    }
+
+    private void seekToSliderPosition() {
+        SimpleSoundPlayer player = getPlayer();
+        // Only seek while a track is playing or paused.
+        if (selectedAudioItem == null || player == null
+                || !player.getPlayerStateDetails().getCurrentPlayerState().isStarted()) {
+            return;
+        }
+        player.seek(positionSlider.getValue() / SLIDER_UNITS_PER_SECOND);
     }
 
     @FXML
@@ -132,8 +156,10 @@ public class PlayerBarController {
     public void showTrack(String title, int durationSeconds) {
         titleLabel.setText(title);
         totalLabel.setText(formatTime(durationSeconds));
-        positionSlider.setMax(durationSeconds);
+        // The slider counts in tenths of a second, the same as mirrorPlayerState().
+        positionSlider.setMax(durationSeconds * SLIDER_UNITS_PER_SECOND);
         positionSlider.setValue(0);
+        elapsedLabel.setText(formatTime(0));
     }
 
     private void showPlaying(boolean playing) {
@@ -221,14 +247,16 @@ public class PlayerBarController {
                 duration = getPlayer().getDurationInSecs();
                 totalLabel.setText(formatTime((int) duration));
 
+                // The length is only known once the player has loaded the file, so set it here
+                // rather than when the track starts (it is still 0 then, which pins the slider).
+                positionSlider.setMax(duration * SLIDER_UNITS_PER_SECOND);
+                // Leave the slider alone while the user is dragging it.
+                if (!positionSliderGrabbed) {
+                    positionSlider.setValue((newState.getCurrentPoitionInSecs() * SLIDER_UNITS_PER_SECOND));
 
-//            if (!positionSliderGrabbed) {
-//                positionSlider.setMax((duration * SLIDER_UNITS_PER_SECOND));
-                positionSlider.setValue((newState.getCurrentPoitionInSecs() * SLIDER_UNITS_PER_SECOND));
-
-                int playedTimeInSecs = (int) newState.getCurrentPoitionInSecs();
-                elapsedLabel.setText(formatTime(playedTimeInSecs));
-//            }
+                    int playedTimeInSecs = (int) newState.getCurrentPoitionInSecs();
+                    elapsedLabel.setText(formatTime(playedTimeInSecs));
+                }
                 updatePlayerStateTimer.start();
 
             }
