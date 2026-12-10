@@ -19,6 +19,7 @@ import javafx.scene.shape.SVGPath;
 import org.literacybridge.acm.Constants;
 import org.literacybridge.acm.config.ACMConfiguration;
 import org.literacybridge.acm.gui.assistants.util.AudioUtils;
+import org.literacybridge.acm.store.AudioItem;
 import org.literacybridge.acm.store.MetadataStore;
 import org.literacybridge.acm.store.Playlist;
 import org.literacybridge.core.spec.ContentSpec;
@@ -109,7 +110,7 @@ public class ModificationController {
         installSortIndicators();
 
         // Dummy data until the backend calls showPlaylists() with the real deployment.
-        showPlaylists(dummyPlaylists());
+        showPlaylists(getAcmPlaylists(state.getSelectedDeploymentNo(), Collections.singleton("en")));
     }
 
     // Each playlist row carries its own tracks; they become the playlist's child rows.
@@ -171,7 +172,7 @@ public class ModificationController {
                         ModificationRow.track("Agricultural Impact Stories", "18:05"))));
     }
 
-    private Map<String, List<Playlist>> getAcmPlaylists(int deploymentNo, Set<String> languages) {
+    private List<ModificationRow> getAcmPlaylists(int deploymentNo, Set<String> languages) {
 //        TODO; WIP: Update to create ModificationRow to be displayed in table
         Map<String, List<Playlist>> acmPlaylists = new LinkedHashMap<>();
         Collection<Playlist> playlists = this.store.getPlaylists();
@@ -220,9 +221,20 @@ public class ModificationController {
                 }
                 return -1;
             });
+
             acmPlaylists.put(language, langPlaylists);
+            for (Playlist entry : langPlaylists) {
+                List<ModificationRow> tracks = entry.getAudioItemList().stream().map(id -> {
+                    AudioItem audioItem = this.store.getAudioItem(id);
+                    return ModificationRow.track(audioItem.getTitle(), audioItem.getDuration());
+                }).collect(Collectors.toList());
+
+                playlistRows.add(ModificationRow.playlist(entry.getName(), "", tracks));
+            }
         }
-        return acmPlaylists;
+
+//        return acmPlaylists;
+        return playlistRows;
     }
 
     // "Play Playlist" or "Play Track" button; it says "Playing..." while that row plays.

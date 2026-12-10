@@ -60,10 +60,6 @@ public class Playlist extends Committable {
     return audioItems;
   }
 
-  public int getNumAudioItems() {
-    return audioItems.size();
-  }
-
   @Override
   public void prepareCommit(MetadataStore store,
       List<Committable> additionalObjects) {

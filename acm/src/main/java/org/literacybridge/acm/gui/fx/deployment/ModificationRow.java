@@ -9,6 +9,7 @@ import java.util.List;
  * Read by TreeItemPropertyValueFactory, so the getters must stay public.
  */
 public class ModificationRow {
+//    TODO: restructure to accept language
     private final String name;
     private final String duration;
     private final List<ModificationRow> trackRows;
