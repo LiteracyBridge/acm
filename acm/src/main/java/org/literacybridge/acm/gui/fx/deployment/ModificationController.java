@@ -68,8 +68,12 @@ public class ModificationController {
         this.state = state;
 
         this.state.selectedDeploymentNoProperty().addListener((observable, oldValue, newValue) -> {
+            // TODO: surround in a try/catch; throws null pointer exception if the deployment is changed on the previous step
             setup(newValue.intValue());
+            System.out.println("Deployment selected newlsdklsdkf " + newValue.toString());
         });
+
+//        setup(state.getSelectedDeploymentNo());
     }
 
     // The playlist or track that is playing; null when nothing is playing.

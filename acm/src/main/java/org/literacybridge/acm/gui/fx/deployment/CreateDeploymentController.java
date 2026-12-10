@@ -59,10 +59,6 @@ public class CreateDeploymentController {
     @FXML
     private ModificationController modificationController;
 
-    Integer getSelectedDeployment() {
-        return this.selectedDeployment;
-    }
-
     ProgramSpec getProgramSpec() {
         if (ACMConfiguration.getInstance().isClearProgspec()) {
             ACMConfiguration.getInstance().getCurrentDB().clearProgramSpecCache();
@@ -72,10 +68,6 @@ public class CreateDeploymentController {
 
     @FXML
     private void initialize() {
-//        if (modificationController != null) {
-//            modificationController.setAssistantController(this);
-//        }
-
         steps = Arrays.asList(step1, step2, step3);
         contents = Arrays.asList(step1Content, step2Content, step3Content);
 
@@ -92,7 +84,6 @@ public class CreateDeploymentController {
                 if (newValue.startsWith("Deployment")) {
                     this.selectedDeployment = Integer.parseInt(newValue.replaceFirst("Deployment ", "").trim());
                     state.setSelectedDeploymentNo(this.selectedDeployment);
-
                 }
             });
         }
