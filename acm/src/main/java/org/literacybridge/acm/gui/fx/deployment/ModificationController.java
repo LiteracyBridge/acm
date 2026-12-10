@@ -44,8 +44,10 @@ public class ModificationController {
     private static final double ROW_HEIGHT = 56;
     private static final double EMPTY_TABLE_HEIGHT = 200;
 
-    private CreateDeploymentController assistant;
+    //    private CreateDeploymentController assistant;
+    private DeploymentState state;
     private Map<String, List<ContentSpec.PlaylistSpec>> programSpecPlaylists = new HashMap<>();
+    public MetadataStore store = ACMConfiguration.getInstance().getCurrentDB().getMetadataStore();
 
     @FXML
     private TreeTableView<ModificationRow> playlistTable;
@@ -58,21 +60,27 @@ public class ModificationController {
     @FXML
     private CheckBox feedbackPublicCheckBox;
 
-    public void setAssistantController(CreateDeploymentController assistant) {
-        this.assistant = assistant;
+//    public void setAssistantController(CreateDeploymentController assistant) {
+//        this.assistant = assistant;
+//    }
+
+    public void setDeploymentState(DeploymentState state) {
+        this.state = state;
+
+        this.state.selectedDeploymentNoProperty().addListener((observable, oldValue, newValue) -> {
+            setup(newValue.intValue());
+        });
     }
 
     // The playlist or track that is playing; null when nothing is playing.
     private final ObjectProperty<ModificationRow> playingRow = new SimpleObjectProperty<>();
 
-    @FXML
-    private void initialize() {
-        final Integer deploymentNo = this.assistant.getSelectedDeployment();
-        RecipientList recipients = this.assistant.getProgramSpec().getRecipientsForDeployment(deploymentNo);
+    private void setup(Integer deploymentNo) {
+        RecipientList recipients = this.state.getProgramSpec().getRecipientsForDeployment(deploymentNo);
         Set<String> languageCodes = recipients.stream().map(r -> r.languagecode).collect(Collectors.toSet());
 
         // Get program spec playlists
-        ContentSpec contentSpec = this.assistant.getProgramSpec().getContentSpec();
+        ContentSpec contentSpec = this.state.getProgramSpec().getContentSpec();
         ContentSpec.DeploymentSpec deploymentSpec = contentSpec.getDeployment(deploymentNo);
         for (String languageCode : languageCodes) {
             programSpecPlaylists.put(languageCode, deploymentSpec.getPlaylistSpecsForLanguage(languageCode));
@@ -164,11 +172,11 @@ public class ModificationController {
     private Map<String, List<Playlist>> getAcmPlaylists(int deploymentNo, Set<String> languages) {
 //        TODO; WIP: Update to create ModificationRow to be displayed in table
         Map<String, List<Playlist>> acmPlaylists = new LinkedHashMap<>();
-        Collection<Playlist> playlists = this.assistant.store.getPlaylists();
+        Collection<Playlist> playlists = this.store.getPlaylists();
 
         List<ModificationRow> playlistRows = new ArrayList<>();
         final Set<Object> introMessageCategories = new HashSet<>();
-        final String introMessageCategoryName = this.assistant.store.getCategory(Constants.CATEGORY_INTRO_MESSAGE).getCategoryName();
+        final String introMessageCategoryName = this.store.getCategory(Constants.CATEGORY_INTRO_MESSAGE).getCategoryName();
 
 //        introMessageCategories.clear();
 

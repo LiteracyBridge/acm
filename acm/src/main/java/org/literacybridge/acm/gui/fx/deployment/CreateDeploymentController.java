@@ -28,6 +28,7 @@ public class CreateDeploymentController {
     private Integer selectedDeployment = -1;
 
     public MetadataStore store = ACMConfiguration.getInstance().getCurrentDB().getMetadataStore();
+    private final DeploymentState state = new DeploymentState();
 
     @FXML
     private HBox step1;
@@ -71,9 +72,9 @@ public class CreateDeploymentController {
 
     @FXML
     private void initialize() {
-        if (modificationController != null) {
-            modificationController.setAssistantController(this);
-        }
+//        if (modificationController != null) {
+//            modificationController.setAssistantController(this);
+//        }
 
         steps = Arrays.asList(step1, step2, step3);
         contents = Arrays.asList(step1Content, step2Content, step3Content);
@@ -90,6 +91,8 @@ public class CreateDeploymentController {
             comboBox.valueProperty().addListener((observable, oldValue, newValue) -> {
                 if (newValue.startsWith("Deployment")) {
                     this.selectedDeployment = Integer.parseInt(newValue.replaceFirst("Deployment ", "").trim());
+                    state.setSelectedDeploymentNo(this.selectedDeployment);
+
                 }
             });
         }
@@ -101,6 +104,7 @@ public class CreateDeploymentController {
         }
 
         showStep(0);
+        modificationController.setDeploymentState(state);
     }
 
     // Without this, the prompt text does not come back after the selection is cleared.

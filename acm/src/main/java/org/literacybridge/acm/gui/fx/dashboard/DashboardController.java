@@ -6,6 +6,7 @@ import javafx.fxml.Initializable;
 import javafx.scene.Node;
 import javafx.scene.control.*;
 import javafx.scene.layout.StackPane;
+import org.literacybridge.acm.gui.fx.FxHelpers;
 import org.literacybridge.acm.gui.fx.deployment.CreateDeploymentController;
 import javafx.css.PseudoClass;
 
@@ -24,12 +25,14 @@ public class DashboardController implements Initializable {
     private static final PseudoClass FULL_BLEED = PseudoClass.getPseudoClass("full-bleed");
 
     private static final Map<String, String> PLACEHOLDER_TITLES = new HashMap<>();
+
     static {
         PLACEHOLDER_TITLES.put("importContent", "Import Content");
         PLACEHOLDER_TITLES.put("playlistPrompts", "Playlists Prompts");
         PLACEHOLDER_TITLES.put("systemPrompts", "System Prompts");
         PLACEHOLDER_TITLES.put("customGreetings", "Custom Greetings");
     }
+
     @FXML
     private PlayerBarController playerBarController;
 
@@ -104,7 +107,7 @@ public class DashboardController implements Initializable {
 
     private Node createDeploymentPage() {
         if (createDeploymentPage == null) {
-            FXMLLoader loader = new FXMLLoader(getClass().getResource(CREATE_DEPLOYMENT_FXML));
+            FXMLLoader loader = new FXMLLoader(getClass().getResource(FxHelpers.Scenes.DEPLOYMENT_ASSISTANT.getFxml()));
             try {
                 createDeploymentPage = loader.load();
             } catch (IOException e) {

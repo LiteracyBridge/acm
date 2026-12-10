@@ -13,7 +13,8 @@ import java.util.function.Consumer;
 public class FxHelpers {
     public enum Scenes {
         PROGRAM_SELECTION("/org/literacybridge/acm/gui/programselection.fxml"),
-        DASHBOARD("/org/literacybridge/acm/gui/dashboard/dashboard.fxml");
+        DASHBOARD("/org/literacybridge/acm/gui/dashboard/dashboard.fxml"),
+        DEPLOYMENT_ASSISTANT("/org/literacybridge/acm/gui/deployment/createdeployment.fxml");
 
         private final String fxml;
 
