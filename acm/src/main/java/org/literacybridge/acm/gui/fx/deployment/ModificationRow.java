@@ -1,4 +1,4 @@
-package org.literacybridge.acm.gui.fx.dashboard;
+package org.literacybridge.acm.gui.fx.deployment;
 
 import java.util.ArrayList;
 import java.util.Collections;

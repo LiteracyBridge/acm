@@ -9,7 +9,6 @@ import javafx.scene.control.ListCell;
 import javafx.scene.layout.HBox;
 import javafx.scene.layout.VBox;
 import org.literacybridge.acm.config.ACMConfiguration;
-import org.literacybridge.acm.gui.fx.dashboard.ModificationRow;
 import org.literacybridge.acm.store.MetadataStore;
 import org.literacybridge.core.spec.ProgramSpec;
 

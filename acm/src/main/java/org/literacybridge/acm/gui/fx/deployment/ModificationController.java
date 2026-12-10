@@ -19,8 +19,6 @@ import javafx.scene.shape.SVGPath;
 import org.literacybridge.acm.Constants;
 import org.literacybridge.acm.config.ACMConfiguration;
 import org.literacybridge.acm.gui.assistants.util.AudioUtils;
-import org.literacybridge.acm.gui.fx.dashboard.DashboardController;
-import org.literacybridge.acm.gui.fx.dashboard.ModificationRow;
 import org.literacybridge.acm.store.MetadataStore;
 import org.literacybridge.acm.store.Playlist;
 import org.literacybridge.core.spec.ContentSpec;
