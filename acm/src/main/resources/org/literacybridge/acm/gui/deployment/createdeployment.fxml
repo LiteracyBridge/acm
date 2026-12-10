@@ -104,9 +104,7 @@
                 <VBox HBox.hgrow="ALWAYS" styleClass="step-body">
                     <Label text="Validation" styleClass="step-title"/>
                     <VBox fx:id="step3Content" styleClass="step-content">
-                        <VBox styleClass="step-card">
-                            <Label text="This step is coming soon." styleClass="placeholder-text"/>
-                        </VBox>
+                        <fx:include fx:id="validation" source="deploymentvalidation.fxml"/>
                     </VBox>
                 </VBox>
             </HBox>

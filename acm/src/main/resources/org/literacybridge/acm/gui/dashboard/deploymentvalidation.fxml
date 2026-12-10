@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.TreeView?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.Region?>
+<?import javafx.scene.layout.VBox?>
+
+<VBox spacing="12.0"
+      xmlns="http://javafx.com/javafx/8" xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="org.literacybridge.acm.gui.fx.dashboard.ValidationController">
+
+    <HBox fx:id="summaryCard" alignment="CENTER_LEFT" spacing="12.0" styleClass="validation-card">
+        <Label fx:id="summaryLabel" wrapText="true" styleClass="validation-summary"/>
+        <Region HBox.hgrow="ALWAYS"/>
+        <Button fx:id="viewButton" text="View" mnemonicParsing="false"
+                styleClass="btn-step,btn-step-primary,btn-view" onAction="#handleView"/>
+    </HBox>
+
+    <!-- Shown instead of the card after View is clicked. -->
+    <TreeView fx:id="issueTree" showRoot="false" styleClass="validation-tree"/>
+</VBox>
